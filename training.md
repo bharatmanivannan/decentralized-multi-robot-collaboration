@@ -109,11 +109,11 @@ Each numbered folder has two parts. `pretrained_model/` is the policy, about 829
 
 For the clips I am bringing back three policy folders:
 
-| Steps | Loss at that step | Why |
-|---|---|---|
-| 2,000 | 0.068 | Early. The loss has already fallen and the policy should still look rough. |
-| 10,000 | 0.031 | Middle. |
-| 20,000 | 0.022 | The one that goes in the score table. |
+| Steps | Loss at that step | Why | Hugging Face |
+|---|---|---|---|
+| 2,000 | 0.068 | Early. The loss has already fallen and the policy should still look rough. | [redsky17/smolvla-pick-orange-step2000](https://huggingface.co/redsky17/smolvla-pick-orange-step2000) |
+| 10,000 | 0.031 | Middle. | [redsky17/smolvla-pick-orange-step10000](https://huggingface.co/redsky17/smolvla-pick-orange-step10000) |
+| 20,000 | 0.022 | The one that goes in the score table. | [redsky17/smolvla-pick-orange-step20000](https://huggingface.co/redsky17/smolvla-pick-orange-step20000) |
 
 The 20,000-step folder is on the laptop at `~/smolvla_step20000`. The other two use the same copy, from `checkpoints/002000/pretrained_model/` and `checkpoints/010000/pretrained_model/`. Scratch still has every save from 2,000 through 20,000.
 
@@ -164,7 +164,7 @@ Account on that host is `ritwikreddy99`, entity `ritwikreddy99-redgod`. Checkpoi
 - No Isaac, no LeIsaac, no cameras rendered on the H100.
 - The smoke checkpoint was not brought back for the real eval.
 - The dataset conversion was not pushed to the original hub repo.
-- The cluster did not upload the policy to Hugging Face.
+- The cluster did not upload the policy. I uploaded the three scored folders later, from the laptop. The links are in the checkpoint table. The repos are public.
 - The 4090 has not scored these weights yet. `videos/finetune/` is still empty.
 - No RL.
 
