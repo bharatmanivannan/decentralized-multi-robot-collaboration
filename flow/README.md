@@ -1,6 +1,6 @@
 # Flow
 
-Ritwik. Updated 20 Nov 2026.
+Ritwik. Updated 2 Dec 2026.
 
 This folder is the work: dataset, model, simulator notes, and the eval. The scoreboard is in the root [README](../README.md). The order of what comes next is in [project_flow.md](../project_flow.md).
 
@@ -10,8 +10,9 @@ This folder is the work: dataset, model, simulator notes, and the eval. The scor
 |---|---|---|---|---|
 | Pretrained SmolVLA | 0/3 | 0/3 | 0/3 | about -10 to 0 deg |
 | Random | 0/3 | 0/3 | 0/3 | wide swing, no grasp |
+| Fine-tune, step 20,000 | 3/3 | 1/3 | 0/3 | 0 to 42 deg |
 
-Headless, seed 1000, 60 seconds, three episodes. Script:
+Headless, seed 1000, 60 seconds, three episodes. The step 2,000 and 10,000 runs also grasp 3/3 and finish 0/3. Script:
 
 ```bash
 cd leisaac
@@ -21,9 +22,9 @@ python ../flow/04_rollout/eval_rollout.py \
     --headless --enable_cameras --device cuda:0
 ```
 
-`--policy random` does not need the policy server. Pretrained SmolVLA does. Start `start_policy_server.py` first. After the HPC run, point the same script at the new checkpoint and write clips under `videos/finetune/`.
+`--policy random` does not need the policy server. SmolVLA does. Start `start_policy_server.py` first. The scored fine-tune clips are under [../videos/finetune](../videos/finetune).
 
-Rows: [04_rollout/report/eval_metrics.csv](04_rollout/report/eval_metrics.csv).
+Rows: [eval_metrics.csv](04_rollout/report/eval_metrics.csv), [finetune_metrics.csv](04_rollout/report/finetune_metrics.csv).
 Clips: [../videos](../videos/README.md).
 
 ## Settings

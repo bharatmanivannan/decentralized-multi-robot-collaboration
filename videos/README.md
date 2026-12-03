@@ -1,18 +1,19 @@
 # Videos
 
-Ritwik. 20 Nov 2026.
+Ritwik. 2 Dec 2026.
 
-The csv is the score. These clips are the proof. Each file is front camera on the left and wrist camera on the right.
+Each file is the front camera on the left and the wrist camera on the right. Seed 1000, three episodes, 60 seconds, headless.
 
-| Folder | What it is |
-|---|---|
-| `ground_truth/` | Demonstrations from `LightwheelAI/leisaac-pick-orange`. Episodes 0, 1, and 30. This is what a finished pick looks like. |
-| `baseline/pretrained/` | `lerobot/smolvla_base`, no fine-tune. Headless eval, seed 1000. |
-| `baseline/random/` | Random joint targets, same scene and seed. |
-| `finetune/` | Empty until the HPC checkpoint is scored with the same script. |
+| Policy | Grasp | Place | Task complete | Gripper | Clips |
+|---|---|---|---|---|---|
+| Pretrained SmolVLA | 0/3 | 0/3 | 0/3 | about -10 to 0 deg | [baseline/pretrained](baseline/pretrained) |
+| Random | 0/3 | 0/3 | 0/3 | wide swing, no grasp | [baseline/random](baseline/random) |
+| Fine-tune, step 2,000 | 3/3 | 0/3 | 0/3 | 0 to 57 deg | [finetune/step2000](finetune/step2000) |
+| Fine-tune, step 10,000 | 3/3 | 0/3 | 0/3 | 0 to 52 deg | [finetune/step10000](finetune/step10000) |
+| Fine-tune, step 20,000 | 3/3 | 1/3 | 0/3 | 0 to 42 deg | [finetune/step20000](finetune/step20000) |
 
-Seed 1000, three episodes, 60 seconds, headless. Grasp, place, and task completion all came out 0/3 for both policies. The pretrained gripper barely moved, about -10 to 0 degrees. The random gripper swung across a wide range and still never closed on an orange.
+Ground truth, what a finished pick looks like, is in [ground_truth](ground_truth). Episodes 0, 1, and 30 from the dataset.
 
-The per-episode rows are in `flow/04_rollout/report/eval_metrics.csv`.
+The one place at step 20,000 did not stick. `oranges_in_plate` was still 0 when the episode timed out, so I do not call that a finished task. [Episode 1 of that run](finetune/step20000/seed1000_ep01.mp4) is the clip to watch.
 
-These mp4s are in the repo. They are the clips to show.
+Rows are in `flow/04_rollout/report/eval_metrics.csv` and `flow/04_rollout/report/finetune_metrics.csv`. The mp4s are in the repo.

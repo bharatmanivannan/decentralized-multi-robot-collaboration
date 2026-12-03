@@ -36,6 +36,7 @@ parser.add_argument("--policy_port", type=int, default=8080)
 parser.add_argument("--policy_timeout_ms", type=int, default=120000)
 parser.add_argument("--record_every", type=int, default=6, help="Save one video frame every N sim steps.")
 parser.add_argument("--video_root", default="../videos")
+parser.add_argument("--video_dir", default=None, help="Exact folder for this run's mp4s. Overrides video_root/baseline/<policy>.")
 parser.add_argument("--csv", default="../flow/04_rollout/report/eval_metrics.csv")
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
@@ -191,7 +192,7 @@ def main():
     env = gym.make(args_cli.task, cfg=env_cfg).unwrapped
     policy = make_policy(env)
     grip_idx = gripper_index(env)
-    video_dir = Path(args_cli.video_root) / "baseline" / args_cli.policy
+    video_dir = Path(args_cli.video_dir) if args_cli.video_dir else Path(args_cli.video_root) / "baseline" / args_cli.policy
     csv_path = Path(args_cli.csv)
     rows = []
 
@@ -260,6 +261,7 @@ def main():
         complete = task_complete(env) or done
         row = {
             "policy": args_cli.policy,
+            "checkpoint": args_cli.checkpoint,
             "episode": episode,
             "seed": args_cli.seed,
             "grasped": int(grasped),
