@@ -172,3 +172,11 @@ Full step-by-step is in `flow/03_sim_setup/RUNBOOK.md`. In short:
    a wrist frame to `flow/03_sim_setup/report/`.
 
 Then `flow/04_rollout/RUNBOOK.md`.
+
+## Where the project actually went (4 Dec 2026)
+
+The RunPod plan above is the October note. I did not use that machine. The simulator is the lab RTX 4090, Isaac Sim 5.1. Training was on the college HPC.
+
+SmolVLA is scored. Pretrained and random are 0/3. The fine-tune grasps 3/3. Step 20,000 places 1/3 and the orange is gone by the timeout. Task completion is 0/3. The table is in `README.md`. The training note is `training.md`.
+
+GR00T N1.6 is the second policy. I fine-tuned it for 10,000 steps and scored steps 2,000, 6,000, and 10,000 on 4 Dec, seed 1000, about 15 seconds. Grasp is 3/3. Place is 2/3, 0/3, and 2/3. Task completion is 0/3. The procedure, the per-episode rows, and why the first pass had clips with no table are in `groot.md`.

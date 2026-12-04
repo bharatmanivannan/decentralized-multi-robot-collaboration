@@ -1,8 +1,8 @@
 # Videos
 
-Ritwik. 2 Dec 2026.
+Ritwik. Updated 4 Dec 2026.
 
-Each file is the front camera on the left and the wrist camera on the right. Seed 1000, three episodes, 60 seconds, headless.
+SmolVLA files have the front camera on the left and the wrist camera on the right. Seed 1000, three episodes, 60 seconds, headless. GR00T is a second table further down. Those files are one camera each, and the episodes are about 15 seconds.
 
 | Policy | Grasp | Place | Task complete | Gripper | Clips |
 |---|---|---|---|---|---|
@@ -18,12 +18,12 @@ The one place at step 20,000 did not stick. `oranges_in_plate` was still 0 when 
 
 Rows for SmolVLA are in `flow/04_rollout/report/eval_metrics.csv` and `flow/04_rollout/report/finetune_metrics.csv`.
 
-GR00T N1.6 is a separate run. The writeup is [../groot.md](../groot.md). Front and wrist are separate files, not side by side. Three episodes each. The eval did not record grasp, place, or task completion.
+GR00T N1.6, scored 4 Dec. The procedure and the per-episode rows are in [../groot.md](../groot.md). Front and wrist are separate files, from the same pass as the numbers. Seed 1000, three episodes, 896 steps, about 15 seconds. Rows are in `flow/04_rollout/report/groot_metrics.csv`.
 
-| Checkpoint | Clips |
-|---|---|
-| 2,000 | [finetune/groot_step2000](finetune/groot_step2000) |
-| 6,000 | [finetune/groot_step6000](finetune/groot_step6000) |
-| 10,000 | [finetune/groot_step10000](finetune/groot_step10000) |
+| Checkpoint | Grasp | Place | Task complete | Gripper | Clips |
+|---|---|---|---|---|---|
+| 2,000 | 3/3 | 2/3 | 0/3 | -9 to 58 deg | [finetune/groot_step2000](finetune/groot_step2000) |
+| 6,000 | 3/3 | 0/3 | 0/3 | 0 to 83 deg | [finetune/groot_step6000](finetune/groot_step6000) |
+| 10,000 | 3/3 | 2/3 | 0/3 | -4 to 57 deg | [finetune/groot_step10000](finetune/groot_step10000) |
 
-The 10,000-step run is the one to watch. [Episode 0, front](finetune/groot_step10000/episode_0_front.mp4). The mp4s are in the repo.
+The clip I would play is [step 10,000, episode 2, front](finetune/groot_step10000/episode_2_front.mp4). Two oranges were in the plate at the end. The task was still open.

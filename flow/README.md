@@ -1,6 +1,6 @@
 # Flow
 
-Ritwik. Updated 3 Dec 2026.
+Ritwik. Updated 4 Dec 2026.
 
 This folder is the work: dataset, model, simulator notes, and the eval. The scoreboard is in the root [README](../README.md). The order of what comes next is in [project_flow.md](../project_flow.md).
 
@@ -27,7 +27,18 @@ python ../flow/04_rollout/eval_rollout.py \
 Rows: [eval_metrics.csv](04_rollout/report/eval_metrics.csv), [finetune_metrics.csv](04_rollout/report/finetune_metrics.csv).
 Clips: [../videos](../videos/README.md).
 
-GR00T N1.6 is a different server and a different client. Clips are under `videos/finetune/groot_step*`. The writeup, including what was not scored, is [../groot.md](../groot.md).
+GR00T N1.6 uses its own server on port 5555 and `04_rollout/eval_groot_score.py`. The scene is `LeIsaac-SO101-PickOrange-v0`. Seed 1000, three episodes, 896 steps. Grasp is 3/3 at steps 2,000, 6,000, and 10,000. Place is 2/3, 0/3, and 2/3. Task completion is 0/3. Rows: [groot_metrics.csv](04_rollout/report/groot_metrics.csv). How those cells were counted is in [../groot.md](../groot.md).
+
+```bash
+cd leisaac
+python ../flow/04_rollout/eval_groot_score.py \
+    --checkpoint step10000 \
+    --video_dir ../videos/finetune/groot_step10000 \
+    --csv ../flow/04_rollout/report/groot_metrics.csv \
+    --episodes 3 --seed 1000
+```
+
+The GR00T server has to be listening on port 5555 first, with `--use_sim_policy_wrapper`. The settings table under this section is the SmolVLA eval.
 
 ## Settings
 

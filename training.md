@@ -1,8 +1,8 @@
 # Training
 
-Ritwik. 25 Nov 2026.
+Ritwik. Updated 4 Dec 2026.
 
-SmolVLA fine-tuned on the college HPC. The simulator stayed on the lab RTX 4090. This file is the training run: what was pinned, what the cluster forced us to do, the loss, and where the weights are. Scoring those weights is the next step, and it is not done yet.
+SmolVLA fine-tuned on the college HPC. The simulator stayed on the lab RTX 4090. This file is the training run: what was pinned, what the cluster forced us to do, the loss, and where the weights are. Those weights have been scored. The table is in [README.md](README.md). GR00T is a separate run, written up in [groot.md](groot.md).
 
 The 4090 baseline is still the number to beat. Seed 1000, three episodes, 60 seconds, horizon 16. Pretrained SmolVLA and a random policy were both 0/3. Clips are in `videos/`. The script is `flow/04_rollout/eval_rollout.py`.
 
@@ -93,7 +93,7 @@ Job `161676` on `g19`. Submitted with `sbatch` to `gpuqm`, account `coe`, 8 CPUs
 
 The learning rate in the log peaked near `1e-4` after the warmup and was `2.5e-6` at step 20,000. That `2.5e-6` is `scheduler_decay_lr` in the SmolVLA config. Warmup is 1,000 steps. The configured decay length is 30,000 steps. We stopped at 20,000, which was the plan.
 
-The loss drops fast, then flattens after 15,000. That is the training curve. It still has to be scored on the 4090 before anyone calls it a better policy.
+The loss drops fast, then flattens after 15,000. That is the training curve. The 4090 score is in the root README: grasp 3/3 from step 2,000 on, one place at step 20,000 that was gone by the timeout, task completion 0/3.
 
 ## Checkpoints
 
@@ -165,14 +165,11 @@ Account on that host is `ritwikreddy99`, entity `ritwikreddy99-redgod`. Checkpoi
 - The smoke checkpoint was not brought back for the real eval.
 - The dataset conversion was not pushed to the original hub repo.
 - The cluster did not upload the policy. I uploaded the three scored folders later, from the laptop. The links are in the checkpoint table. The repos are public.
-- The 4090 has not scored these weights yet. `videos/finetune/` is still empty.
-- No RL.
+- No RL. GR00T N1.6 is the comparison I ran instead, and it has its own file.
 
-## What is left
+## What the 4090 score was
 
-Copy the three `pretrained_model` folders onto the 4090. Hugging Face is one way to move them. A folder on the 4090 disk is the other. The 4090 cannot see `/scratch`.
-
-Same eval as the baseline. From `leisaac`, with `start_policy_server.py` already running:
+The three folders were scored headless on 2 Dec. Seed 1000, three episodes, 60 seconds. The command, from `leisaac`, with `start_policy_server.py` already running:
 
 ```bash
 python ../flow/04_rollout/eval_rollout.py \
@@ -182,7 +179,7 @@ python ../flow/04_rollout/eval_rollout.py \
   --headless --enable_cameras --device cuda:0
 ```
 
-`--checkpoint` can be that local folder, or a Hugging Face repo id if the files sit at the root of the repo. Step 20,000 is the row that gets compared to the 0/3 baseline. Steps 2,000 and 10,000 are the clips that show the policy changing. Write the videos under `videos/finetune/` and append the rows to `flow/04_rollout/report/eval_metrics.csv`.
+Step 20,000 is the row next to the 0/3 baseline: grasp 3/3, place 1/3, task 0/3. Steps 2,000 and 10,000 grasp 3/3 and place 0/3. Clips are under `videos/finetune/`. Rows are in `flow/04_rollout/report/finetune_metrics.csv`.
 
 ## If asked
 
@@ -194,7 +191,7 @@ python ../flow/04_rollout/eval_rollout.py \
 
 **Why is the loss not the result?** The loss is how well the network matches the recorded actions. The result is grasp, place, and whether all three oranges end in the plate with the arm back at rest. Those are measured by replaying the checkpoint in the same scene, seed 1000, 60 seconds.
 
-**Why did it flatten?** From 0.147 at step 100 to 0.023 at step 15,000, then 0.022 at step 20,000. Sixty demonstrations, batch 8. Most of the fit happened in the first half of the run. The last 5,000 steps did not buy much training loss. The 4090 still has to show whether that shows up as a grasp.
+**Why did it flatten?** From 0.147 at step 100 to 0.023 at step 15,000, then 0.022 at step 20,000. Sixty demonstrations, batch 8. Most of the fit happened in the first half of the run. The last 5,000 steps did not buy much training loss. On the 4090 the grasp is already 3/3 at step 2,000. The extra steps did not finish the task.
 
 **Why these cameras?** The dataset calls them front and wrist. SmolVLA's inputs are `camera1` and `camera2`. The rename map is that translation. The third camera on the base checkpoint is left unused. We do not feed it a black image.
 
