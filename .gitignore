@@ -1,1 +1,32 @@
 .DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+
+# Local agent notes. Not part of the project writeup.
+AGENT_HANDOFF.md
+NEXT_STEPS.md
+
+# Secrets. Never commit NGC / HF / RunPod credentials.
+.env
+.env.*
+*.pem
+*.key
+
+# Large artifacts. Raw datasets and weights stay out of git.
+# The proof clips under videos/ are committed. Other mp4s are not.
+data/
+checkpoints/
+wandb/
+*.mp4
+!videos/**/*.mp4
+*.safetensors
+*.ckpt
+*.pt
+*.pth

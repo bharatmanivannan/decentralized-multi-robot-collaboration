@@ -1,0 +1,10 @@
+policy,checkpoint,episode,seed,grasped,placed,oranges_in_plate,task_complete,gripper_min_deg,gripper_max_deg,steps,termination,video
+pretrained,redsky17/smolvla-pick-orange-step20000,1,1000,1,1,0,0,0.0,41.75,3599,time_out,/home/cmpe/Desktop/DMRC/videos/finetune/step20000/seed1000_ep01.mp4
+pretrained,redsky17/smolvla-pick-orange-step20000,2,1000,1,0,0,0,0.0,40.05,3599,time_out,/home/cmpe/Desktop/DMRC/videos/finetune/step20000/seed1000_ep02.mp4
+pretrained,redsky17/smolvla-pick-orange-step20000,3,1000,1,0,0,0,0.0,40.29,3599,time_out,/home/cmpe/Desktop/DMRC/videos/finetune/step20000/seed1000_ep03.mp4
+pretrained,redsky17/smolvla-pick-orange-step2000,1,1000,1,0,0,0,0.0,50.83,3599,time_out,/home/cmpe/Desktop/DMRC/videos/finetune/step2000/seed1000_ep01.mp4
+pretrained,redsky17/smolvla-pick-orange-step2000,2,1000,1,0,0,0,0.0,49.0,3599,time_out,/home/cmpe/Desktop/DMRC/videos/finetune/step2000/seed1000_ep02.mp4
+pretrained,redsky17/smolvla-pick-orange-step2000,3,1000,1,0,0,0,0.0,57.47,3599,time_out,/home/cmpe/Desktop/DMRC/videos/finetune/step2000/seed1000_ep03.mp4
+pretrained,redsky17/smolvla-pick-orange-step10000,1,1000,1,0,0,0,0.0,51.87,3599,time_out,/home/cmpe/Desktop/DMRC/videos/finetune/step10000/seed1000_ep01.mp4
+pretrained,redsky17/smolvla-pick-orange-step10000,2,1000,1,0,0,0,0.0,39.86,3599,time_out,/home/cmpe/Desktop/DMRC/videos/finetune/step10000/seed1000_ep02.mp4
+pretrained,redsky17/smolvla-pick-orange-step10000,3,1000,1,0,0,0,0.0,39.97,3599,time_out,/home/cmpe/Desktop/DMRC/videos/finetune/step10000/seed1000_ep03.mp4

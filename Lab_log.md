@@ -3,17 +3,22 @@
 Project: Decentralized Multi-Robot Collaboration (CMPE 295A)
 Advisor: Dr. Wencen Wu
 Owner: Ritwik
-Updated: 2026-09-29
+Updated: 2026-11-18
 
-Dated record of what we tried, what we decided, and where the machines are. Current task split is in `team_workflow.md`.
+Dated record of what we tried, what we decided, and where the machines are. Current task split is in `team_workflow.md`. The flow is in `project_flow.md`.
 
 ## Where we are
 
 Training stays on the HPC3 H100 and A100 queues.
 
-The simulator host is Dr. Wu's on-campus RTX 4090 workstation. That choice is closed. RunPod is tentative, on hold (I will explore in my free time, if I cant make it to the Lab). The HPC login-node A40 is not the plan either: Isaac Sim 4.5 renders there, and a laptop cannot see the picture.
+The simulator host for Phase 1 is a **RunPod A40**. Dr. Wu's on-campus workstation is
+the later host, after this submission. The HPC login-node A40 is not the plan: Isaac Sim
+4.5 renders there, but the picture cannot leave the cluster.
 
-Isaac Sim stays at 4.5.0 (`nvcr.io/nvidia/isaac-sim:4.5.0`). On the login node the driver is 560.35.03, and Isaac 5.x fails on that driver. The 4090 workstation still needs its own `nvidia-smi` (driver, CUDA, memory) written into this file before anything is installed on it. Install 4.5.0 unless that driver reading says otherwise. Do not install Isaac 5.x on driver 560.
+Isaac Sim stays at 4.5.0 (`nvcr.io/nvidia/isaac-sim:4.5.0`). On the login node the driver is 560.35.03, and Isaac 5.x fails on that driver. The pod still needs its own `nvidia-smi` (driver, CUDA, memory) written into this file before anything is installed on it. Install 4.5.0 unless that driver reading says otherwise. Do not install Isaac 5.x on driver 560.
+
+Dataset and model tracks are done under `flow/`. Simulator setup and the first rollout
+are next, once a pod is free. Both have runbooks.
 
 ## Decisions
 
@@ -24,6 +29,51 @@ Isaac Sim stays at 4.5.0 (`nvcr.io/nvidia/isaac-sim:4.5.0`). On the login node t
 | 2026-09-22 | Training stays on the H100 and A100 queues. | Dr. Wu. |
 | 2026-09-23 | Stop trying to view g17 Isaac through SSH. | Signaling is TCP `49100`. Video is UDP `47998`. SSH forwards TCP only. |
 | 2026-09-29 | Simulator host is Dr. Wu's on-campus RTX 4090 workstation. | The login-node A40 renders, and the picture cannot leave the cluster. RunPod was only a stand-in while this machine was unconfirmed. |
+| 2026-10-26 | Phase 1 simulator host is a RunPod A40. | Lets Phase 1 run now. The A40 is the card we already had Isaac Sim 4.5.0 rendering on at driver 560.35.03. |
+| 2026-10-26 | Instruction is `Grab orange and place into plate`. | That is the task string in the dataset. |
+| 2026-10-26 | Action horizon first rollout is 16, sweep later is 1 to 50. | `smolvla_base` returns at most 50 future actions per query. |
+| 2026-10-26 | Camera mapping is front → `camera1`, wrist → `camera2`. Third camera unused. | Checkpoint names cameras `camera1/2/3`. SO-101 has two. |
+
+## Open items
+
+- LeRobot version on the pod: tracks 1 and 2 used `0.6.1` on the laptop. On the pod, install
+  whatever LeIsaac imports, write it here, use that same version for training and evaluation.
+- NGC key: rotate before the RunPod image pull. The September key was pasted into a chat.
+
+## RTX 4090 lab workstation — versions (Nov 18)
+
+This is Dr. Wu's on-campus RTX 4090 workstation, the machine from the Sep 29 decision.
+
+```
+nvidia-smi: Driver 580.178.04, CUDA 13.0
+GPU: NVIDIA GeForce RTX 4090, 24564 MB
+CPU: AMD Ryzen 9 7950X3D 16-Core, 64 GB RAM
+OS: Ubuntu 24.04.4 LTS, Kernel 7.0.0-43-generic
+```
+
+| Package | Version | Notes |
+|---|---|---|
+| IsaacSim | 5.1.0.0 | pip install, not Docker |
+| IsaacLab | 0.47.2 (v2.3.0) | from LeIsaac submodule |
+| LeIsaac | 0.4.0 | from source |
+| LeRobot | 0.4.2 | what LeIsaac imports, replaces 0.6.1 from the Mac |
+| PyTorch | 2.7.0+cu128 | |
+| TorchVision | 0.22.0+cu128 | |
+| TorchAudio | 2.7.0+cu128 | |
+| NumPy | 1.26.0 | |
+| Transformers | 5.23.0 | |
+| Python | 3.11 | conda env `leisaac` |
+| SmolVLA | lerobot/smolvla_base | 450M, downloaded locally |
+| Dataset | LightwheelAI/leisaac-pick-orange | 60 episodes, downloaded locally |
+
+**Version change from the Mac:** LeRobot 0.4.2 here (what LeIsaac 0.4.0 requires) vs
+0.6.1 on the laptop. Training on HPC must use the same LeRobot version as this
+workstation. The contract test (phase 1 track 2) was run on 0.6.1 and the API may
+differ slightly; the SmolVLA checkpoint is the same.
+
+**Isaac Sim change:** 5.1.0 here vs the 4.5.0 planned in the runbook. Driver 580
+supports 5.x. LeIsaac 0.4.0 targets 5.1.0 + Isaac Lab v2.3.0. The 4.5.0 runbook
+steps do not apply to this setup.
 
 ## What we tried
 
@@ -58,17 +108,67 @@ Wrapping UDP `47998` in TCP and carrying it through SSH was not run. The picture
 
 That client speaks the older native protocol (`isaacsim.exp.full.old_streaming.kit`, signaling websocket on TCP `48010`). It does not attach to the WebRTC process we ran. The native path in the same image is still UDP for the picture, so SSH would leave the window black again.
 
+### 7. Dataset and model, laptop (Oct 26)
+
+Both done on an M-series Mac, no GPU, no simulator. Writeups are under `flow/`.
+
+Dataset, 7/7. 60 episodes, 36,293 frames, 30 fps, SO-101, action and state `[6]` in our
+joint order, front and wrist at 480×640. Task string: `Grab orange and place into plate`.
+Median episode about 18 s. Three oranges per episode.
+
+Model, 5/5. `lerobot/smolvla_base` loads at 450.0M and returns six numbers in our joint
+order, chunk `(1, 50, 6)`. Camera mapping, instruction and horizon cap of 50 are in the
+decisions table.
+
 ## Notes
 
-- Do not view Isaac on g17 from a laptop. The 4090 workstation is the simulator host.
+- Do not view Isaac on g17 from a laptop. For Phase 1 the simulator host is a RunPod A40.
+- Run Isaac headless on the pod and write camera frames to disk.
+- Leave SmolVLA's third camera key out. Do not feed it a black image.
+- Always pass `--policy_language_instruction="Grab orange and place into plate"`.
 - Do not `srun` to get the g17 A40. Slurm will not schedule it.
 - Do not upgrade Isaac past 4.5 on driver 560.35.03.
 - Do not pass `primaryStream/publicIp` or `publicEndpointAddress` on this 4.5 image.
 - Do not run a placeholder `python.sh` with `path/to/your/headless_script.py`. The streaming app is `./runheadless.sh` inside the container.
 - Do not put NGC API keys, passwords, or tokens in the repo. The key used for the image pull was pasted into an earlier chat. Rotate it in NGC.
 
-## Next on the 4090 workstation
+## RTX 4090 first rollout and baseline (Nov 18 night)
 
-1. Record `nvidia-smi`: driver, CUDA, memory, and how the machine is reached.
-2. Install Isaac Sim 4.5.0 and the Isaac Lab release built for 4.5.
-3. Load the SO-101 arm from the `leisaac-pick-orange` scene and confirm it is visible.
+The scene loads in the native Isaac Sim 5.1 viewport on this machine. Headless
+evaluation is what we use for numbers. Viewport rendering is too slow for batch runs.
+
+Success for an episode is LeIsaac's `task_done`: all three oranges inside the plate
+window and the arm back at rest. `oranges_placed` is the count of oranges whose XY
+is within 10 cm of the plate, which is the per-orange piece of that check.
+
+| Baseline | Episodes | Seed | Length | Horizon | Episode success | Oranges placed |
+|---|---|---|---|---|---|---|
+| Pretrained `lerobot/smolvla_base` | 3 | 1000 | 60 s at 60 Hz | 16 | 0/3 | 0, 0, 0 |
+| Random joint targets | 3 | 1000 | 60 s at 60 Hz | 16 | 0/3 | 0, 0, 0 |
+
+A shorter smoke run (one 30 s pretrained episode) also timed out at 0/1. Both floors
+are 0%. That is the score the HPC fine-tune has to beat. Rows are in
+`flow/04_rollout/report/rollout_results.csv`.
+
+Policy inference runs headless against a local gRPC policy server
+(`start_policy_server.py`, lerobot 0.4.2 async inference). LeIsaac 0.4.0's client
+was written for lerobot 0.3.3, so the client now sends cameras as `camera1`/`camera2`
+and sets `must_go` so the server does not drop near-zero pretrained actions as
+"too similar".
+
+## Next, on the RunPod A40
+
+Full step-by-step is in `flow/03_sim_setup/RUNBOOK.md`. In short:
+
+1. Rotate the NGC key before the image pull.
+2. Create the pod: A40, Secure Cloud, container image set directly to
+   `nvcr.io/nvidia/isaac-sim:4.5.0`, network volume of 100 GB or more in the same region as
+   the GPU.
+3. Record `nvidia-smi`: driver, CUDA, memory, and how the pod is reached. Before installing.
+4. Import check: `isaacsim`, `isaaclab`, `leisaac`, and `list_envs.py` finding PickOrange.
+5. Install from source: Python 3.10, Isaac Lab v2.1.1, CUDA 11.8, PyTorch 2.5.1.
+6. Write the LeRobot version into this file.
+7. Load `LeIsaac-SO101-PickOrange-v0` headless with `--enable_cameras` and save a front and
+   a wrist frame to `flow/03_sim_setup/report/`.
+
+Then `flow/04_rollout/RUNBOOK.md`.
