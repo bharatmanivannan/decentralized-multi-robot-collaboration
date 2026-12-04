@@ -63,7 +63,6 @@ GR00T clips are under `videos/finetune/groot_step2000`, `groot_step6000`, and `g
 4. Smoke test on the H100, then the full fine-tune, 20,000 steps. Done.
 5. Same eval on steps 2,000, 10,000, and 20,000. Done. Grasp goes from 0/3 to 3/3. Task completion stays 0/3.
 6. GR00T N1.6 fine-tune, then the same grasp, place, and task checks on steps 2,000, 6,000, and 10,000. Grasp is 3/3. Task completion stays 0/3. Writeup: [groot.md](groot.md).
-7. RL has not been started.
 
 Detail is in [project_flow.md](project_flow.md). The working notes are in [flow/README.md](flow/README.md).
 
