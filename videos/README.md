@@ -16,4 +16,14 @@ Ground truth, what a finished pick looks like, is in [ground_truth](ground_truth
 
 The one place at step 20,000 did not stick. `oranges_in_plate` was still 0 when the episode timed out, so I do not call that a finished task. [Episode 1 of that run](finetune/step20000/seed1000_ep01.mp4) is the clip to watch.
 
-Rows are in `flow/04_rollout/report/eval_metrics.csv` and `flow/04_rollout/report/finetune_metrics.csv`. The mp4s are in the repo.
+Rows for SmolVLA are in `flow/04_rollout/report/eval_metrics.csv` and `flow/04_rollout/report/finetune_metrics.csv`.
+
+GR00T N1.6 is a separate run. Front and wrist are separate files, not side by side. Three episodes each.
+
+| Checkpoint | Clips |
+|---|---|
+| 2,000 | [finetune/groot_step2000](finetune/groot_step2000) |
+| 6,000 | [finetune/groot_step6000](finetune/groot_step6000) |
+| 10,000 | [finetune/groot_step10000](finetune/groot_step10000) |
+
+The 10,000-step run is the one to watch. [Episode 0, front](finetune/groot_step10000/episode_0_front.mp4). The mp4s are in the repo.
