@@ -1,6 +1,6 @@
 # Project flow
 
-Ritwik. Updated 2 Dec 2026.
+Ritwik. Updated 4 Dec 2026.
 
 The simulator is Dr. Wu's RTX 4090. Training stays on the HPC. Dated notes are in `Lab_log.md`.
 
@@ -21,9 +21,19 @@ The simulator is Dr. Wu's RTX 4090. Training stays on the HPC. Dated notes are i
 
 The training loss is in `training.md`. Step 20,000 ended at 0.022. Grasp is 3/3. The oranges still do not stay in the plate, so task completion is 0/3. Clips are under `videos/`. Rows are in `flow/04_rollout/report/eval_metrics.csv` and `flow/04_rollout/report/finetune_metrics.csv`.
 
+5. GR00T N1.6 fine-tune on the college HPC, 10,000 steps, then the same checks on the 4090. I kept the manager scene `LeIsaac-SO101-PickOrange-v0` and an 896-step episode, about 15 seconds, because that is the client the checkpoint came with. Seed 1000. Logged loss at step 10,000 is 0.029. The 3 Dec pass only saved video. The table below is the 4 Dec rerun, which logs grasp, place, task completion, and gripper range. The writeup of that procedure is `groot.md`.
+
+| Checkpoint | Grasp | Place | Task complete | Gripper |
+|---|---|---|---|---|
+| GR00T, step 2,000 | 3/3 | 2/3 | 0/3 | -9 to 58 deg |
+| GR00T, step 6,000 | 3/3 | 0/3 | 0/3 | 0 to 83 deg |
+| GR00T, step 10,000 | 3/3 | 2/3 | 0/3 | -4 to 57 deg |
+
+Rows are in `flow/04_rollout/report/groot_metrics.csv`. Clips are in `videos/finetune/groot_step*`. The writeup is `groot.md`.
+
 ## Next
 
-RL only if there is time before the 4 December demo. The imitation-learning comparison is already in the table.
+RL has not been started. Both policies grasp. Neither one finishes the task. The GR00T episodes are about 15 seconds and the SmolVLA episodes are 60 seconds.
 
 ## Settings
 
@@ -31,7 +41,7 @@ RL only if there is time before the 4 December demo. The imitation-learning comp
 |---|---|
 | Policy | `lerobot/smolvla_base` |
 | Dataset | `LightwheelAI/leisaac-pick-orange` |
-| Scene | `LeIsaac-SO101-PickOrange-Direct-v0` |
+| Scene | SmolVLA: `LeIsaac-SO101-PickOrange-Direct-v0`. GR00T: `LeIsaac-SO101-PickOrange-v0`. |
 | Simulator | Isaac Sim 5.1.0, Isaac Lab 0.47.2, LeIsaac 0.4.0 |
 | LeRobot | 0.4.2 |
 | Sim machine | Lab RTX 4090, headless |

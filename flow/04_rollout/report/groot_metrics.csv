@@ -1,0 +1,10 @@
+policy,checkpoint,episode,seed,grasped,placed,oranges_in_plate,task_complete,gripper_min_deg,gripper_max_deg,steps,termination,video
+gr00t_n16,step10000,0,1000,1,0,0,0,-3.54,56.59,896,time_out,videos/finetune/groot_step10000/episode_0_front.mp4
+gr00t_n16,step10000,1,1000,1,1,1,0,0.0,37.81,896,time_out,videos/finetune/groot_step10000/episode_1_front.mp4
+gr00t_n16,step10000,2,1000,1,1,2,0,0.0,41.94,896,time_out,videos/finetune/groot_step10000/episode_2_front.mp4
+gr00t_n16,step2000,0,1000,1,1,2,0,-3.48,51.99,896,time_out,videos/finetune/groot_step2000/episode_0_front.mp4
+gr00t_n16,step2000,1,1000,1,1,1,0,-9.35,55.54,896,time_out,videos/finetune/groot_step2000/episode_1_front.mp4
+gr00t_n16,step2000,2,1000,1,0,0,0,0.0,58.23,896,time_out,videos/finetune/groot_step2000/episode_2_front.mp4
+gr00t_n16,step6000,0,1000,1,0,0,0,0.0,83.16,896,time_out,videos/finetune/groot_step6000/episode_0_front.mp4
+gr00t_n16,step6000,1,1000,1,0,0,0,0.0,51.15,896,time_out,videos/finetune/groot_step6000/episode_1_front.mp4
+gr00t_n16,step6000,2,1000,1,0,0,0,0.0,45.7,896,time_out,videos/finetune/groot_step6000/episode_2_front.mp4
