@@ -1,6 +1,6 @@
 # Flow
 
-Ritwik. Updated 2 Dec 2026.
+Ritwik. Updated 3 Dec 2026.
 
 This folder is the work: dataset, model, simulator notes, and the eval. The scoreboard is in the root [README](../README.md). The order of what comes next is in [project_flow.md](../project_flow.md).
 
@@ -26,6 +26,8 @@ python ../flow/04_rollout/eval_rollout.py \
 
 Rows: [eval_metrics.csv](04_rollout/report/eval_metrics.csv), [finetune_metrics.csv](04_rollout/report/finetune_metrics.csv).
 Clips: [../videos](../videos/README.md).
+
+GR00T N1.6 is a different server and a different client. Clips are under `videos/finetune/groot_step*`. The writeup, including what was not scored, is [../groot.md](../groot.md).
 
 ## Settings
 

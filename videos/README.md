@@ -18,7 +18,7 @@ The one place at step 20,000 did not stick. `oranges_in_plate` was still 0 when 
 
 Rows for SmolVLA are in `flow/04_rollout/report/eval_metrics.csv` and `flow/04_rollout/report/finetune_metrics.csv`.
 
-GR00T N1.6 is a separate run. Front and wrist are separate files, not side by side. Three episodes each.
+GR00T N1.6 is a separate run. The writeup is [../groot.md](../groot.md). Front and wrist are separate files, not side by side. Three episodes each. The eval did not record grasp, place, or task completion.
 
 | Checkpoint | Clips |
 |---|---|

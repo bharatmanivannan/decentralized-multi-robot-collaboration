@@ -2,9 +2,9 @@
 
 CMPE 295A. Advisor: Dr. Wencen Wu.
 
-One simulated SO-101 arm, driven by SmolVLA, picking three oranges onto a plate. Later the same policy goes on a second arm. Everything is simulation.
+One simulated SO-101 arm picking three oranges onto a plate. SmolVLA is the scored policy. GR00T N1.6 is the second fine-tune, with clips and no grasp numbers yet. Everything is simulation.
 
-The lab RTX 4090 has the scene, the baseline, and the fine-tune scores. Training was on an H100. What is left, if there is time, is RL.
+The lab RTX 4090 has the scene, the SmolVLA scores, and the GR00T clips. Training was on the college HPC. RL has not been started.
 
 ## Scores
 
@@ -39,6 +39,8 @@ Front camera on the left, wrist on the right. [videos/README.md](videos/README.m
 
 The clip I would play first is [step 20,000, episode 1](videos/finetune/step20000/seed1000_ep01.mp4).
 
+GR00T N1.6 is written up in [groot.md](groot.md). Three checkpoints, steps 2,000, 6,000, and 10,000. The clips are under `videos/finetune/groot_step*`. The eval script did not record grasp, place, or task completion. The one I would play is [step 10,000, episode 0, front](videos/finetune/groot_step10000/episode_0_front.mp4).
+
 ## Flow
 
 1. Dataset and model checks on the laptop. Done.
@@ -46,7 +48,8 @@ The clip I would play first is [step 20,000, episode 1](videos/finetune/step2000
 3. Headless baseline, pretrained and random, with video. Done. Both 0/3.
 4. Smoke test on the H100, then the full fine-tune, 20,000 steps. Done.
 5. Same eval on steps 2,000, 10,000, and 20,000. Done. Grasp goes from 0/3 to 3/3. Task completion stays 0/3.
-6. RL only if there is time before the demo.
+6. GR00T N1.6 fine-tune, then headless clips on the 4090 for steps 2,000, 6,000, and 10,000. Clips are in. Grasp, place, and task completion were not recorded. Writeup: [groot.md](groot.md).
+7. RL has not been started.
 
 Detail is in [project_flow.md](project_flow.md). The working notes are in [flow/README.md](flow/README.md).
 

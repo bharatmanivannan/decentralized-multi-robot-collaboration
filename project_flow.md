@@ -1,6 +1,6 @@
 # Project flow
 
-Ritwik. Updated 2 Dec 2026.
+Ritwik. Updated 3 Dec 2026.
 
 The simulator is Dr. Wu's RTX 4090. Training stays on the HPC. Dated notes are in `Lab_log.md`.
 
@@ -21,9 +21,11 @@ The simulator is Dr. Wu's RTX 4090. Training stays on the HPC. Dated notes are i
 
 The training loss is in `training.md`. Step 20,000 ended at 0.022. Grasp is 3/3. The oranges still do not stay in the plate, so task completion is 0/3. Clips are under `videos/`. Rows are in `flow/04_rollout/report/eval_metrics.csv` and `flow/04_rollout/report/finetune_metrics.csv`.
 
+5. GR00T N1.6 fine-tune on the college HPC, 10,000 steps, then headless clips on the 4090 for steps 2,000, 6,000, and 10,000. Logged loss at step 10,000 is 0.029. The clips are in `videos/finetune/groot_step*`. Grasp, place, and task completion were not recorded. The writeup is `groot.md`.
+
 ## Next
 
-RL only if there is time before the 4 December demo. The imitation-learning comparison is already in the table.
+RL has not been started. GR00T still needs the same grasp, place, and task numbers as the SmolVLA table before the two policies can sit on one scoreboard.
 
 ## Settings
 
