@@ -1,0 +1,31 @@
+Meeting Type: Team-Only
+Date: 2026-10-24
+Start–End Time: 5-6 PM
+Location/Mode: Google Meet
+Attendees:
+- Bharat Manivannan
+- Ritwik Reddy
+- Kanaka Sarat
+- Snehil Raut
+
+1) Accomplished Since Last Meeting
+- Evaluation preparation included a wrapper skeleton, per-episode CSV fields and plans for the random and pretrained policies.
+- The original implementation schedule had slipped. Closed-loop results were still pending.
+
+2) Accomplished During This Meeting
+- The team reviewed the comparison plan for random actions, pretrained SmolVLA and later fine-tuned SmolVLA. Published ACT scores would be used only as external references.
+- Kanaka's evaluation plan included failure categories such as missed grasp, dropped orange, wrong placement and timeout. The first action horizon was planned as 16, with a later sweep up to 50.
+- Workbook 2 preparation used Bharat's model comparison to explain SmolVLA's selection. Its vision-language backbone and action expert total about 450M parameters, with LeRobot support and single-GPU fine-tuning.
+
+3) Issues / Blockers
+- Scoring depended on a working simulator loop and a confirmed LeRobot version.
+- The success check still needed to include placement of all three oranges and return to rest.
+
+4) Action Items
+- Action: Complete the dataset and model checks and record the results | Owner: Ritwik | Due: 2026-10-29
+- Action: Update the evaluation, progress and schedule sections for Workbook 2 | Owner: Kanaka | Due: 2026-10-29
+- Action: Review the literature and technical justification in the combined workbook | Owner: Bharat | Due: 2026-10-29
+
+5) Plans / Goals for Next Meeting
+- Review the compatibility results and complete Workbook 2.
+- Separate completed checks from the remaining simulator work.

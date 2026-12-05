@@ -1,0 +1,33 @@
+Meeting Type: Team-Only
+Date: 2026-10-31
+Start–End Time: 5-6 PM
+Location/Mode: Google Meet
+Attendees:
+- Bharat Manivannan
+- Ritwik Reddy
+- Kanaka Sarat
+- Snehil Raut
+
+1) Accomplished Since Last Meeting
+- Ritwik completed the dataset and model checks on October 26. All seven dataset checks and five model checks passed.
+- The dataset contained 60 episodes and 36,293 frames at 30 FPS, with two cameras and six joint actions. SmolVLA returned an action chunk of shape (1, 50, 6). These were offline checks.
+- Kanaka completed the Workbook 2 evaluation, progress and schedule updates. Bharat's literature and justification sections explained the need for a single-robot baseline before decentralized collaboration. The combined workbook was dated October 29.
+
+2) Accomplished During This Meeting
+- The team reviewed the compatibility results and the remaining simulator tasks.
+- The camera mapping was front to camera1 and wrist to camera2, with camera3 unused. The instruction was "Grab orange and place into plate".
+- The revised plan kept simulator integration and baseline scoring ahead of fine-tuning.
+
+3) Issues / Blockers
+- The simulator scene, first closed-loop rollout and baseline scores were still pending.
+- The immediate simulator host and final LeRobot version needed to be finalized.
+
+4) Action Items
+- Action: Confirm the simulator host, load the scene and save both camera views | Owner: Ritwik | Due: 2026-11-07
+- Action: Review the policy-server interface against the tested camera and action format | Owner: Snehil | Due: 2026-11-07
+- Action: Review the baseline success criteria and comparison plan | Owner: Kanaka | Due: 2026-11-07
+- Action: Review manipulation evaluation approaches and distinguish published ACT scores from our planned SmolVLA comparison | Owner: Bharat | Due: 2026-11-07
+
+5) Plans / Goals for Next Meeting
+- Connect the policy to the simulator and prepare the baseline evaluations.
+- Record the simulator versions before training.
