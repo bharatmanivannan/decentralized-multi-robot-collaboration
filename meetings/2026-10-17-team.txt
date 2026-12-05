@@ -1,0 +1,32 @@
+Meeting Type: Team-Only
+Date: 2026-10-17
+Start–End Time: 5-6 PM
+Location/Mode: Google Meet
+Attendees:
+- Bharat Manivannan
+- Ritwik Reddy
+- Kanaka Sarat
+- Snehil Raut
+
+1) Accomplished Since Last Meeting
+- The dataset audit and metric draft identified the information needed to compare policies on the same task. Bharat's LeRobot research provided the front and wrist camera requirements and six-joint SO-101 action format for the integration plan.
+- Snehil's inference design covered the LeRobot policy server, LeIsaac client, camera inputs and six joint actions.
+
+2) Accomplished During This Meeting
+- The team reviewed Kanaka's evaluation wrapper plan and the command plans for random and pretrained SmolVLA runs.
+- The proposed CSV included the seed, checkpoint, action horizon, oranges placed, termination reason, versions and video path. No scored episode had been run.
+- The integration plan was reviewed alongside the dataset and model checks that still needed to be completed.
+
+3) Issues / Blockers
+- The single-frame model check and simulator-side LeRobot version were still pending.
+- The camera names and action order needed to match across the model, dataset and simulator.
+
+4) Action Items
+- Action: Check SmolVLA loading and the six-joint action output | Owner: Ritwik | Due: 2026-10-24
+- Action: Review the camera and action conversions in the policy-server design | Owner: Snehil | Due: 2026-10-24
+- Action: Review the evaluation CSV fields and baseline command plans | Owner: Kanaka | Due: 2026-10-24
+- Action: Compare SmolVLA's architecture and compute requirements with larger VLA models for the Workbook 2 justification | Owner: Bharat | Due: 2026-10-24
+
+5) Plans / Goals for Next Meeting
+- Review the dataset and model compatibility checks.
+- Identify the remaining work before the first simulator rollout.

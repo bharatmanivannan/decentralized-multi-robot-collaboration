@@ -1,0 +1,31 @@
+Meeting Type: Team-Only
+Date: 2026-10-10
+Start–End Time: 5-6 PM
+Location/Mode: Google Meet
+Attendees:
+- Bharat Manivannan
+- Ritwik Reddy
+- Kanaka Sarat
+- Snehil Raut
+
+1) Accomplished Since Last Meeting
+- Workbook 1 was completed. Bharat's literature and dataset research helped explain the choice of SmolVLA and the single-robot project scope.
+- An A100 job had run successfully, and Isaac Sim 4.5 rendered on an A40. Training and simulation were planned on separate machines because live streaming from the HPC remained a problem.
+
+2) Accomplished During This Meeting
+- The team reviewed the infrastructure plan and the remaining simulator work. Snehil's architecture research covered how the policy would connect to Isaac Lab.
+- Kanaka's dataset analysis covered the camera views, action order and fields needed for evaluation. The success definition still needed to account for all three oranges and the arm returning to rest.
+
+3) Issues / Blockers
+- The policy had not yet been connected to the SO-101 pick-orange scene.
+- The simulator access and common LeRobot version still needed to be finalized.
+
+4) Action Items
+- Action: Check simulator access and record the driver and package versions | Owner: Ritwik | Due: 2026-10-17
+- Action: Review the camera and action interface between LeRobot and Isaac Lab | Owner: Snehil | Due: 2026-10-17
+- Action: Review the dataset success definition and coordinate the compute requirements | Owner: Kanaka | Due: 2026-10-17
+- Action: Review the LeRobot dataset's SO-101 joint order and camera layout against the planned simulator interface | Owner: Bharat | Due: 2026-10-17
+
+5) Plans / Goals for Next Meeting
+- Review the simulator setup and policy integration requirements.
+- Continue the dataset and literature research alongside the implementation work.
