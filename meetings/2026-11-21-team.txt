@@ -1,0 +1,31 @@
+Meeting Type: Team-Only
+Date: 2026-11-21
+Start–End Time: 5-6 PM
+Location/Mode: Google Meet
+Attendees:
+- Bharat Manivannan
+- Ritwik Reddy
+- Kanaka Sarat
+- Snehil Raut
+
+1) Accomplished Since Last Meeting
+- Ritwik completed the RTX 4090 simulator setup on November 18. Pretrained SmolVLA and random policies each scored 0/3 over three 60-second episodes, using seed 1000 and horizon 16.
+- After the November 19 advisor meeting, Ritwik added headless evaluation, additional metrics, and baseline videos by November 20. The reruns had no grasps, no placements, and no completed tasks.
+
+2) Accomplished During This Meeting
+- The team reviewed the baseline results and Dr. Wu's request for rollout videos.
+- Snehil and Kanaka's evaluation work supported the distinction between grasping, placement, and full task completion. The videos provided a way to review the failures.
+- The next stage was an HPC smoke test followed by fine-tuning on all 60 episodes.
+
+3) Issues / Blockers
+- Neither baseline completed the task.
+- The initial workstation episodes had no videos. The saved clips came from the later headless runs.
+
+4) Action Items
+- Action: Run the HPC smoke test and full SmolVLA fine-tune using LeRobot 0.4.2 | Owner: Ritwik | Due: Before 2026-12-04
+- Action: Review the metric definitions and baseline videos | Owner: Snehil and Kanaka | Due: 2026-11-28
+- Action: Document the baseline limitations for the report | Owner: Bharat | Due: 2026-11-28
+
+5) Plans / Goals for Next Meeting
+- Review training progress and prepare the fine-tuned checkpoint comparison.
+- Keep the same evaluation settings for pretrained and fine-tuned SmolVLA.
