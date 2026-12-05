@@ -1,0 +1,31 @@
+Meeting Type: Advisor
+Date: 2026-11-19
+Start–End Time: 2:00 - 2:30 PM
+Location/Mode: In-Person
+Attendees:
+- Dr. Wencen Wu
+- Ritwik Reddy
+
+1) Accomplished Since Last Meeting
+- Ritwik configured the lab RTX 4090 with Isaac Sim 5.1.0, Isaac Lab 0.47.2, LeIsaac 0.4.0, and LeRobot 0.4.2. The pick-orange scene loaded and the SO-101 was visible.
+- The workstation driver is 580, which supports this stack. The original Isaac Sim 4.5 plan was for the A40 setup with driver 560.
+- On November 18, pretrained SmolVLA and a random policy each scored 0/3 using seed 1000, 60-second episodes, and horizon 16. All episodes timed out, with no orange remaining in the plate. No rollout videos were saved.
+
+2) Accomplished During This Meeting
+- Ritwik showed the baseline tables and CSV to Dr. Wu. She asked to see the videos, which highlighted the recording gap.
+- Headless evaluation was agreed for the next runs. The cameras would still render and save frames for videos, since viewing the simulator live was too slow.
+- The fine-tuning schedule was discussed. Training would stay on the HPC, followed by evaluation on the RTX 4090. RL or another follow-on would be considered only after the imitation-learning comparison, if time remained.
+
+3) Issues / Blockers
+- The six baseline episodes had scores but no saved videos or gripper logs.
+- Fine-tuning had not started at the time of this meeting.
+
+4) Action Items
+- Action: Rerun the pretrained and random baselines headless and save rollout videos | Owner: Ritwik | Due: 2026-11-20
+- Action: Add grasp rate, place rate, task completion, and gripper range without changing the existing success check | Owner: Ritwik | Due: 2026-11-20
+- Action: Fine-tune SmolVLA using LeRobot 0.4.2, then evaluate the checkpoint on the RTX 4090 with videos | Owner: Ritwik | Due: Before the 2026-12-04 demo
+- Action: RL fine-tuning, or another follow-on, only if the imitation-learning comparison is already in | Owner: Ritwik | Due: If time permits
+
+5) Plans / Goals for Next Meeting
+- Show the baseline videos and additional metric table.
+- Compare the fine-tuned checkpoint with the baseline using the same evaluation settings.

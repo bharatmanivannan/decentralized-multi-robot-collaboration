@@ -1,0 +1,29 @@
+Meeting Type: Advisor
+Date: 2026-11-12
+Start–End Time: 2:00 - 2:30 PM
+Location/Mode: In-Person
+Attendees:
+- Dr. Wencen Wu
+- Ritwik Reddy
+
+1) Accomplished Since Last Meeting
+- Ritwik's October 26 dataset and model checks were complete. All seven dataset checks and five model checks passed, including an action chunk of shape (1, 50, 6).
+- Workbook 2 had revised the implementation and evaluation schedule.
+- The closed-loop rollout had not been run yet. The lab RTX 4090 was the planned simulator.
+
+2) Accomplished During This Meeting
+- Ritwik reported the offline checks and the remaining gap: the SO-101 scene was not running a policy yet.
+- The plan discussed was to get the 4090 scene up, then score the pretrained checkpoint and a random policy before any fine-tune.
+- Training would stay on the HPC. The detailed review of results and videos was left for the next advisor meeting, after a baseline existed.
+
+3) Issues / Blockers
+- No closed-loop score yet.
+- LeRobot version on the simulator was not pinned yet. The laptop checks had used 0.6.1.
+
+4) Action Items
+- Action: Load the pick-orange scene on the RTX 4090 and record the package versions | Owner: Ritwik | Due: 2026-11-19
+- Action: Run the pretrained and random baselines once the scene is up | Owner: Ritwik | Due: 2026-11-19
+
+5) Plans / Goals for Next Meeting
+- Show the first baseline table.
+- Confirm the fine-tune does not start until that table exists.

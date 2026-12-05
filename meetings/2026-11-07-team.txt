@@ -1,0 +1,32 @@
+Meeting Type: Team-Only
+Date: 2026-11-07
+Start–End Time: 5-6 PM
+Location/Mode: Google Meet
+Attendees:
+- Bharat Manivannan
+- Ritwik Reddy
+- Kanaka Sarat
+- Snehil Raut
+
+1) Accomplished Since Last Meeting
+- The dataset and model checks were complete, and Workbook 2 had updated the implementation plan.
+- The simulator runbooks and policy-server design described the remaining integration work. No new technical completion was recorded for this week.
+
+2) Accomplished During This Meeting
+- The team reviewed the plan to load the SO-101 scene, save both camera views and connect the policy server.
+- Snehil's architecture and inference research supported the camera and action checks. Kanaka's evaluation plan covered the baseline comparison once the loop was running.
+- Bharat's workbook research kept published ACT scores separate from the team's planned results. The pretrained and fine-tuned SmolVLA comparison would use the same scene, seeds and metrics.
+
+3) Issues / Blockers
+- The simulator host, package versions and setup progress still needed to be checked.
+- The first successful closed-loop evaluation was still pending.
+
+4) Action Items
+- Action: Check simulator setup progress and record the host and package versions | Owner: Ritwik | Due: 2026-11-12
+- Action: Review the observation-to-action path and camera compatibility | Owner: Snehil | Due: 2026-11-12
+- Action: Review compute access and prepare the baseline comparison criteria | Owner: Kanaka | Due: 2026-11-12
+- Action: Review CHORUS and explain why shared-policy collaboration needs a reliable single-robot baseline | Owner: Bharat | Due: 2026-11-14
+
+5) Plans / Goals for Next Meeting
+- Review simulator progress and the remaining semester milestones with the advisor.
+- Prepare to run the pretrained and random policies once integration is complete.

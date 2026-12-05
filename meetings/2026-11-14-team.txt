@@ -1,0 +1,31 @@
+Meeting Type: Team-Only
+Date: 2026-11-14
+Start–End Time: 5-6 PM
+Location/Mode: Google Meet
+Attendees:
+- Bharat Manivannan
+- Ritwik Reddy
+- Kanaka Sarat
+- Snehil Raut
+
+1) Accomplished Since Last Meeting
+- Ritwik met Dr. Wu on November 12 and reported that the dataset and model checks were done and the closed loop was not.
+- The next step from that meeting was the RTX 4090 scene, then the baselines, then the fine-tune.
+
+2) Accomplished During This Meeting
+- The team reviewed the remaining policy-server, camera, and action compatibility work.
+- The plan was to evaluate the pretrained checkpoint and random policy before fine-tuning.
+- Bharat's CHORUS research kept shared-policy collaboration without messages as the CMPE 295B goal. This semester still needed the single-robot baseline and evaluation.
+
+3) Issues / Blockers
+- The simulator setup and package versions still needed to be checked on the 4090.
+- The schedule had slipped, leaving less time for training and comparative evaluation.
+
+4) Action Items
+- Action: Complete the simulator loop and record the first baseline results | Owner: Ritwik | Due: 2026-11-19
+- Action: Review camera and action compatibility and the evaluation success checks | Owner: Snehil and Kanaka | Due: 2026-11-19
+- Action: Update the project milestones after the advisor check-in | Owner: Bharat | Due: 2026-11-19
+
+5) Plans / Goals for Next Meeting
+- Review the first closed-loop results when available.
+- Finalize the baseline evaluation and fine-tuning schedule.
